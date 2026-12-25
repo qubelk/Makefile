@@ -1,0 +1,46 @@
+CC ?=
+
+CSTDFLAGS = -std=c89 -pedantic-errors
+CWARNFLAGS = -Wall -Wextra -Wunused -Wswitch-enum -Werror
+CDBGFLAGS = -g -O0
+CDEPSFLAGS = -MMD -MP
+CFLAGS = $(CSTDFLAGS) $(CWARNFLAGS) $(CDBGFLAGS) $(CDEPSFLAGS)
+
+LDFLAGS =
+
+BUILDDIR = build
+CACHEDIR = .cache
+
+SRCS := $(shell find src -name '*.c' -type f)
+OBJS := $(patsubst src/%.c,$(CACHEDIR)/%.o,$(SRCS))
+DEPS := $(OBJS:%.o=%.d)
+
+PROGRAM =
+
+.PHONY: all run clean
+
+all: $(PROGRAM) 
+	@echo "$< builded"
+
+$(PROGRAM): $(OBJS) | $(BUILDDIR)
+	@echo " LD      " $@
+	@$(CC) $^ -o $@ $(LDFLAGS)
+
+$(OBJS): $(CACHEDIR)/%.o: src/%.c | $(CACHEDIR)
+	@echo " CC      " $@
+	@$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILDDIR):
+	@mkdir -p $@
+
+$(CACHEDIR):
+	@mkdir -p $@
+
+run: $(PROGRAM) 
+	@./$<
+
+clean:
+	@rm -rfv $(BUILDDIR) $(CACHEDIR)
+
+-include $(DEPS)
+

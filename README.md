@@ -1,0 +1,2 @@
+My standard makefile setup.
+
