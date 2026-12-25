@@ -1,2 +1,2 @@
-My standard makefile setup.
+My default makefile template.
 
