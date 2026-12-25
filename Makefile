@@ -7,7 +7,15 @@ CSTDFLAGS = -std=c89 -pedantic-errors
 CWARNFLAGS = -Wall -Wextra -Wunused -Wswitch-enum -Werror
 CDBGFLAGS = -g -O0
 CDEPSFLAGS = -MMD -MP
+CRELEASEFLAGS = -O2 -s # -march=native
+
+RELEASE ?= 0
+
+ifeq ($(RELEASE),1)
+CFLAGS = $(CSTDFLAGS) $(CRELEASEFLAGS)
+else
 CFLAGS = $(CSTDFLAGS) $(CWARNFLAGS) $(CDBGFLAGS) $(CDEPSFLAGS)
+endif
 
 LDFLAGS =
 
@@ -21,7 +29,7 @@ OBJDIRS := $(sort $(dir $(OBJS)))
 
 DEPS := $(OBJS:%.o=%.d)
 
-PROGRAM =
+PROGRAM = # $(BUILDDIR)/something
 
 .PHONY: all run clean gf2 gdb
 
