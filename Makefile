@@ -17,7 +17,7 @@ DEPS := $(OBJS:%.o=%.d)
 
 PROGRAM =
 
-.PHONY: all run clean
+.PHONY: all run clean gf2 gdb
 
 all: $(PROGRAM) 
 	@echo "$< builded"
@@ -41,6 +41,12 @@ run: $(PROGRAM)
 
 clean:
 	@rm -rfv $(BUILDDIR) $(CACHEDIR)
+
+gf2: $(PROGRAM)
+	@gf2 ./$<
+
+gdb: $(PROGRAM)
+	@gdb ./$<
 
 -include $(DEPS)
 
